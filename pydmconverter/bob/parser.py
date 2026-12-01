@@ -133,6 +133,10 @@ class BobWidget:
     #: opened display or a navigation tab, under the widget's own ``macros``.
     macro_scope: dict[str, str] = field(default_factory=dict)
     type_id: str | None = None
+    # ``<actions execute_as_one="true">`` (BOY: ``hook_all``): one click runs every
+    # action in order. False, the Phoebus default, makes an action button with two or
+    # more actions a menu that runs the one picked.
+    actions_as_one: bool = False
 
 
 @dataclass
@@ -301,6 +305,8 @@ def _widget(el: ET.Element, base_dir: Path | None, confine: bool, scope: Mapping
         macros=macros,
         macro_scope=dict(scope),
         type_id=type_id,
+        actions_as_one=actions_el is not None
+        and any(actions_el.get(attr, "").strip().lower() == "true" for attr in ("execute_as_one", "hook_all")),
     )
     _apply_scope(widget, scope)
     _substitute_pv_name(widget)

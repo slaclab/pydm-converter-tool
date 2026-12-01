@@ -139,7 +139,8 @@
                 {
                   "type": "write_pv",
                   "pvName": "DEV2:SET",
-                  "value": "1"
+                  "value": "1",
+                  "description": "Set DEV2"
                 }
               ]
             },
