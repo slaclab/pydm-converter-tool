@@ -15,6 +15,6 @@ permissions:
 jobs:
   docs:
     if: ${{ github.repository == 'slaclab/pydm-converter-tool' }}
-    uses: slaclab/swapps-ci-helpers/.github/workflows/docs.yml@ab0c25cb9b7ee308b967e43bcd885ed15b179b1f
+    uses: slaclab/swapps-ci-helpers/.github/workflows/docs.yml@a61f4aa8b5e12b4f9de43510389f2ae1343642f9
     with:
       docs-tool: mkdocs
